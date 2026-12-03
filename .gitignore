@@ -1,0 +1,21 @@
+# Secrets — never commit. Back up config/secret.php separately.
+config/secret.php
+.env
+.env.*
+
+# Runtime data
+storage/throttle/*
+!storage/throttle/.gitkeep
+
+# Build output — regenerate with: cd frontend && npm run build
+app/
+
+# Frontend
+frontend/node_modules/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

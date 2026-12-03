@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+
+/* Dark mode is driven by a .dark class on <html> (see src/lib/theme.tsx). */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans: "Inter Variable", system-ui, sans-serif;
+    --font-heading: var(--font-sans);
+
+    /* shadcn semantic colours */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    /* Walawwa brand extensions */
+    --color-nav: var(--nav);
+    --color-nav-foreground: var(--nav-foreground);
+    --color-gold: var(--gold);
+    --color-gold-foreground: var(--gold-foreground);
+    --color-gold-text: var(--gold-text);
+    --color-info: var(--info);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+
+    /* Sidebar (shadcn) */
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Charts — validated with the dataviz palette checker (band, chroma, ≥3:1 vs card) */
+    --color-chart-1: var(--chart-1);
+
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ---------- Light (default) — navy + gold, matches the Phase 1 design system ---------- */
+:root {
+    --radius: 0.625rem;
+
+    --background: #f5f6f8;
+    --foreground: #1d2433;
+    --card: #ffffff;
+    --card-foreground: #1d2433;
+    --popover: #ffffff;
+    --popover-foreground: #1d2433;
+    --primary: #172033;
+    --primary-foreground: #ffffff;
+    --secondary: #eef0f4;
+    --secondary-foreground: #172033;
+    --muted: #f1f3f6;
+    --muted-foreground: #5f6879; /* ≥4.5:1 on --muted, --background and --card */
+    --accent: #f1f3f6;
+    --accent-foreground: #172033;
+    --destructive: #c8323f;
+    --border: #e4e7ec;
+    --input: #cfd4dc;
+    --ring: #c9a227;
+
+    --nav: #172033;
+    --nav-foreground: #ffffff;
+    --gold: #c9a227;
+    --gold-foreground: #0b1120;
+    --gold-text: #7f6410; /* ≥5:1 on background, card and gold/10 badges */
+    --info: #1a65c0; /* ≥4.5:1 on its own 10% tint */
+    --success: #16794a;
+    --warning: #a15c07;
+
+    /* Brand-navy sidebar in both modes */
+    --sidebar: #172033;
+    --sidebar-foreground: #c9d0dc;
+    --sidebar-primary: #c9a227;
+    --sidebar-primary-foreground: #0b1120;
+    --sidebar-accent: #24314d;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #24314d;
+    --sidebar-ring: #c9a227;
+
+    --chart-1: #a8841a;
+}
+
+/* ---------- Dark ---------- */
+.dark {
+    --background: #0b1120;
+    --foreground: #e4e8ef;
+    --card: #121a2b;
+    --card-foreground: #e4e8ef;
+    --popover: #121a2b;
+    --popover-foreground: #e4e8ef;
+    --primary: #c9a227;
+    --primary-foreground: #0b1120;
+    --secondary: #1c2842;
+    --secondary-foreground: #e4e8ef;
+    --muted: #162036;
+    --muted-foreground: #98a2b3;
+    --accent: #1c2842;
+    --accent-foreground: #e4e8ef;
+    --destructive: #f27a84;
+    --border: #243049;
+    --input: #33415e;
+    --ring: #c9a227;
+
+    --nav: #0f1726;
+    --nav-foreground: #ffffff;
+    --gold-text: #e0bd4f;
+    --info: #6aa8f5;
+    --success: #4cc38a;
+    --warning: #f0b44c;
+
+    --sidebar: #0f1726;
+    --sidebar-accent: #1c2842;
+    --sidebar-border: #1c2842;
+
+    --chart-1: #ad8a1e;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    html {
+        @apply font-sans antialiased;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+}

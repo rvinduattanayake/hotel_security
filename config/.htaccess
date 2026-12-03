@@ -1,0 +1,2 @@
+# Configuration and secrets must never be served over HTTP.
+Require all denied

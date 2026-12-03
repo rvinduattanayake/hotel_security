@@ -1,0 +1,39 @@
+# ------------------------------------------------------------------
+# Walawwa Rockside — React app served by Apache from /hotel_security/app/
+# (copied into app/ by `npm run build`; edit frontend/public/.htaccess)
+# ------------------------------------------------------------------
+
+# --- Single-page app routing: serve index.html for client-side routes ---
+RewriteEngine On
+RewriteBase /hotel_security/app/
+RewriteRule ^index\.html$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . index.html [L]
+
+<IfModule mod_headers.c>
+    # --- Security headers ---
+    # Scripts, fonts and API calls only from this site; no inline scripts; no framing.
+    # (style-src needs 'unsafe-inline' for the inline style attributes Radix UI and the
+    #  chart library set at runtime.)
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "same-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header always set X-Frame-Options "DENY"
+
+    # --- Caching ---
+    # Hashed build files never change: cache for a year.
+    <FilesMatch "\.(js|css|woff2|svg)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    # The HTML shell and the theme script must always be re-checked so new builds load.
+    <FilesMatch "^(index\.html|theme-init\.js)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# --- Compression ---
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/json
+</IfModule>
